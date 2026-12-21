@@ -29,7 +29,7 @@ ClassMethod Run() As %Status
         TCommit
     } Catch exception {
         TRollback 1
-        Quit exception.AsStatus()
+        Return exception.AsStatus()
     }
     Quit $$$OK
 }
