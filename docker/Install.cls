@@ -16,7 +16,7 @@ ClassMethod Run() As %Status
         $$$ThrowOnError(..ConfigureWeb())
         $$$ThrowOnError($ClassMethod("Sites.AlertManager.ExampleSeed", "Run"))
     } Catch exception {
-        Quit exception.AsStatus()
+        Return exception.AsStatus()
     }
     Quit $$$OK
 }
