@@ -1,0 +1,44 @@
+name: Docker smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and start IRIS
+        run: docker compose up --build -d
+
+      - name: Check web assets and seeded alerts
+        shell: bash
+        run: |
+          curl --fail --silent --show-error \
+            --retry 20 --retry-all-errors --retry-delay 3 --max-time 10 \
+            http://127.0.0.1:52783/csp/alert-worklist/scripts/alertManager.js \
+            -o /tmp/alertManager.js
+          grep -Fq 'open-exchange-0.1.0' /tmp/alertManager.js
+
+          docker compose exec -T iris iris session IRIS -U USER \
+            > /tmp/iris-smoke.log <<'OBJECTSCRIPT'
+          Set rs = ##class(%SQL.Statement).%ExecDirect(,"SELECT COUNT(*) AS alertCount FROM Ens_Alerting.ManagedAlert WHERE IsOpen = 1")
+          If rs.%Next() { Write !,"OPEN_ALERT_COUNT=",rs.%Get("alertCount"),! }
+          Halt
+          OBJECTSCRIPT
+          cat /tmp/iris-smoke.log
+          grep -Fxq 'OPEN_ALERT_COUNT=128' /tmp/iris-smoke.log
+
+      - name: Print container logs
+        if: always()
+        run: docker compose logs --no-color
+
+      - name: Stop container
+        if: always()
+        run: docker compose down
