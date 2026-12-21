@@ -17,19 +17,28 @@
     };
     const alertRows = new Map();
     const examples = [
-        ["Demo.LabOutbound", "Timeout waiting for a simulated laboratory endpoint"],
-        ["Demo.LabOutbound", "Timeout waiting for a simulated laboratory endpoint"],
-        ["Demo.ImagingInbound", "Validation failed for a synthetic imaging message"],
-        ["Demo.ResultsQueue", "Queue threshold exceeded for synthetic results"]
+        ["Demo.LabOutbound", "MLLPTimeout: No application ACK within 30 seconds for the outbound lab result.", 0],
+        ["Demo.LabOutbound", "MLLPTimeout: No application ACK within 30 seconds for the outbound lab result.", 0],
+        ["Demo.ImagingInbound", "NegativeACK: Imaging rejected the order because the requested procedure code is unknown.", 0],
+        ["Demo.ResultsQueue", "QueueBacklog: Results delivery paused after the outbound queue exceeded 500 messages.", 2],
+        ["Demo.PASOutbound", "PatientIdentifierRejected: Receiving EPR could not match the assigning authority in PID-3.", 0],
+        ["Demo.LabOrdersOutbound", "UnsupportedMessage: Destination does not accept this HL7 version for laboratory orders.", 1],
+        ["Demo.ResultsRouter", "TransformFailure: OBX-2 has no configured value type mapping for the outbound result.", 2],
+        ["Demo.AppointmentsOutbound", "ConnectionRefused: Scheduling endpoint refused the outbound MLLP connection.", 0],
+        ["Demo.ResultsValidation", "HL7Validation: OBX-3 observation identifier is missing from the result message.", 1],
+        ["Demo.PASInbound", "RoutingFailure: No destination is configured for the sending facility.", 0],
+        ["Demo.ResultsDelivery", "RetryExhausted: Connection reset during outbound delivery and the retry limit was reached.", 3],
+        ["Demo.OrdersValidation", "DuplicateOrder: An order already exists for the placer order number in ORC-2.", 0]
     ];
     for (let number = 1; number <= 128; number++) {
-        const [source, message] = examples[number - 1] ??
-            ["Demo.Heartbeat", `Heartbeat missed on simulated endpoint ${number}`];
+        const scenarioIndex = number <= 4 ? number - 1 : 4 + (number - 5) % 8;
+        const [source, detail, age] = examples[scenarioIndex];
         const id = String(number);
-        const raisedAt = dateAt(number === 4 ? -2 : 0, 8);
-        const dueAt = dateAt(number === 4 ? -1 : number === 3 ? 0 : 1, 17);
+        const message = `${detail} Control ID=DEMO-${id}`;
+        const raisedAt = dateAt(-age, 8);
+        const dueAt = dateAt(1 - age, 12);
         alertRows.set(id, {
-            id, source, message, production: "Demo.Production", sessionId: "",
+            id, source, message, production: "Demo.HL7Production", sessionId: String(50000 + number),
             owner: number > 4 && number % 5 === 0 ? "Demo analyst" : "",
             raised: timestamp(raisedAt), due: timestamp(dueAt), lastAction: "",
             overdue: dueAt < today, escalation: number === 4 ? 1 : 0,
