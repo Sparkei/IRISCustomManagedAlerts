@@ -6,7 +6,7 @@ Filter open Managed Alerts, assign them to an operator, and close selected alert
 
 ## Try the browser demo
 
-The [browser demo](demo/index.html) lets you try the worklist with synthetic alerts. Select **Demo.LabOutbound** above the grid to find two sample alerts. Tick one, choose **Close selected**, and confirm to see the other alert stay in the list. **Reset demo** restores the sample data.
+The [browser demo]([demo/index.html](https://sparkei.github.io/IRISCustomManagedAlerts/demo/)) lets you try the worklist with synthetic alerts. Select **Demo.LabOutbound** above the grid to find two sample alerts. Tick one, choose **Close selected**, and confirm to see the other alert stay in the list. **Reset demo** restores the sample data.
 
 For an Open Exchange demo link, serve the repository on a static host and use the public `/demo/` URL. The demo uses assets from the sibling `web/` directory.
 
