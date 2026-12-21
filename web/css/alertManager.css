@@ -1,0 +1,205 @@
+.alert-worklist {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin: 0 auto;
+    padding: 18px;
+}
+
+.alert-worklist.filters-open { grid-template-columns: 250px minmax(0, 1fr); }
+.alert-worklist [hidden] { display: none !important; }
+.alert-worklist .content-area { min-width: 0; }
+.alert-worklist .alert-filters { align-self: start; min-width: 0; max-height: none; }
+.alert-filters form { padding: 14px 16px; }
+.alert-filters .field { margin: 0 0 12px; }
+.alert-filters .field label { display: block; margin-bottom: 4px; }
+.alert-filters .field :is(input, select) { box-sizing: border-box; width: 100%; }
+
+.alert-worklist .panel-header,
+.alert-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+.alert-counts,
+.alert-worklist .panel-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.alert-counts h2 { margin: 0; }
+.alert-counts .muted, #page-info { color: var(--muted, #667085); }
+.alert-pagination { padding: 8px 14px; }
+.alert-status { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.alert-status.warning { border-color: var(--danger, #b42318); }
+#outcome-list { max-height: 10rem; overflow: auto; }
+
+.alert-scroll { overflow: auto; min-width: 0; max-height: 65vh; }
+.alert-table-tools { padding: 8px 14px; }
+.alert-table-tools input { flex: 0 1 320px; min-width: 0; }
+#alert-results { --alert-manager-css-build: 2026-12-04.28; min-width: 0; overflow: visible; }
+.alert-scroll.alert-datatables { max-height: none; overflow: visible; }
+.alert-scroll .dt-container { min-width: 0; }
+#alert-results .dtcc-dropdown:popover-open {
+    position: fixed;
+    inset: var(--alert-filter-top, 0) auto auto var(--alert-filter-left, 0) !important;
+    margin: 0;
+    max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+    overflow: auto;
+}
+/* DataTables renders a separate header table when horizontal scrolling is enabled. */
+#scroll .dt-scroll-head table {
+    table-layout: fixed;
+    border-spacing: 0;
+    font-size: 13px;
+    line-height: 1.4;
+}
+#scroll .dt-scroll-head th {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border, #d5d9df);
+    vertical-align: middle;
+    background: var(--background, #f3f5f7);
+    font-weight: 700;
+    white-space: normal;
+}
+#scroll .dt-scroll-head .select-cell { width: 36px; text-align: center; padding-inline: 5px; }
+#scroll .dt-scroll-head .id-cell { width: 85px; }
+#scroll .dt-scroll-head .alert-time-cell { width: 151px; font-variant-numeric: tabular-nums; }
+#scroll .dt-scroll-head .session-cell { width: 112px; font-variant-numeric: tabular-nums; }
+#scroll .dt-scroll-head .source-cell { width: 21%; }
+#scroll .dt-scroll-head .owner-cell { width: 15%; }
+.alert-scroll .dt-layout-row:not(.dt-layout-table) { margin: 0; padding: 8px 12px; }
+.alert-scroll .dt-info { padding-top: 0; }
+.alert-scroll:not(.alert-datatables) th { position: sticky; top: 0; z-index: 1; }
+.alert-scroll input[type="checkbox"] { accent-color: var(--primary, #007f86); }
+
+#alertTable tbody .message-type,
+#alertTable tbody .message-preview,
+#alertTable tbody .source-cell .cell-clip,
+#alertTable tbody .owner-cell .cell-clip {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+}
+
+#alertTable tbody .message-preview { white-space: pre-wrap; }
+.alert-table-status { margin: 0; padding: 8px 14px; color: var(--muted, #667085); font-size: 13px; }
+
+.alert-dialog {
+    width: min(640px, calc(100vw - 32px));
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid var(--border, #d5d9df);
+    border-radius: var(--radius, 7px);
+    background: var(--panel, #fff);
+    color: var(--text, #182230);
+}
+.alert-dialog::backdrop { background: rgb(0 0 0 / 40%); }
+.alert-dialog .modal-header,
+.alert-dialog .modal-body,
+.alert-dialog .modal-footer { padding: 12px 16px; }
+.alert-dialog .modal-header { border-bottom: 1px solid var(--border, #d5d9df); }
+.alert-dialog .modal-header h2 { margin: 0; font-size: 16px; }
+.alert-dialog .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    border-top: 1px solid var(--border, #d5d9df);
+}
+.alert-dialog textarea { box-sizing: border-box; width: 100%; min-height: 5rem; }
+.alert-dialog dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+.alert-dialog dt { font-weight: bold; }
+.alert-dialog dd { margin: 0; overflow-wrap: anywhere; }
+#detail-message { max-height: 40vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 1050px) {
+    .alert-worklist.filters-open { grid-template-columns: minmax(0, 1fr); }
+    .alert-worklist .alert-filters { position: static; }
+}
+
+.alert-transform-link {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--primary-dark, #00636a);
+}
+
+#bulk-close-dialog .field { margin: 0 0 10px; }
+#bulk-close-dialog .field label { display: block; margin-bottom: 4px; }
+#bulk-close-dialog .field :is(input, select, textarea) { box-sizing: border-box; width: 100%; }
+#bulk-close-dialog #bulk-message { min-height: 3rem; }
+#bulk-close-dialog [hidden] { display: none !important; }
+
+#assign-to-field { margin-bottom: 12px; }
+#assign-to-field[hidden] { display: none !important; }
+#assign-to-field label { display: block; margin-bottom: 4px; }
+#assign-to-field select { box-sizing: border-box; width: 100%; }
+#session-timeout[hidden] { display: none !important; }
+
+/* Base styles for installing the worklist as its own CSP application. */
+:root {
+    --background: #f1f5f6;
+    --panel: #fff;
+    --border: #cdd9dc;
+    --text: #182930;
+    --muted: #465e68;
+    --primary: #07656c;
+    --primary-dark: #084e56;
+    --primary-light: #e4f4f3;
+    --danger: #a21d29;
+    --radius: 6px;
+    font: 15px/1.45 system-ui, sans-serif;
+    color: var(--text);
+    background: var(--background);
+}
+body { margin: 0; }
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 18px;
+    background: var(--primary-dark);
+    color: white;
+}
+.topbar h1 { margin: 0; font-size: 1.25rem; }
+.topbar p { margin: 0.25rem 0 0; }
+.topbar a { color: inherit; }
+a { color: var(--primary-dark); }
+.panel, .sidebar { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.sidebar-header { padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.sidebar-header h2 { margin: 0; font-size: 1rem; }
+.message { padding: 8px 12px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.field { margin-bottom: 10px; }
+.field label { display: block; margin-bottom: 4px; }
+.field-help { font-size: 0.875rem; color: var(--muted); }
+:where(button, input, select, textarea) { font: inherit; }
+:where(input:not([type="checkbox"]), select, textarea) {
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 8px;
+}
+:where(button) { cursor: pointer; }
+:where(button:disabled) { cursor: default; }
+:where(.alert-worklist, .alert-dialog) button:not(.dtcc-button, .dt-paging-button, .message-button) {
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 10px;
+}
+:where(.alert-worklist, .alert-dialog) button.button-primary { background: var(--primary); color: white; }
+:where(.alert-worklist, .alert-dialog) button.button-danger { background: var(--danger); color: white; }
+:where(.alert-worklist, .alert-dialog) button:disabled { opacity: 0.6; }
+.alert-dialog [hidden] { display: none !important; }
+.alert-dialog .field select { max-width: 100%; }

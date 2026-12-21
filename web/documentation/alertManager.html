@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alert Manager documentation</title>
+  <link rel="stylesheet" href="../css/alertManager.css">
+  <style>
+    main { max-width: 860px; margin: 0 auto; padding: 18px; }
+    main section { margin-bottom: 18px; padding: 16px; }
+    main h2 { margin-top: 0; }
+    main li + li { margin-top: 6px; }
+    main code { overflow-wrap: anywhere; }
+    main table { width: 100%; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div><h1>Alert Manager</h1><p>Documentation</p></div></div>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>Open alerts</h2>
+      <p>The filter sidebar starts collapsed so the worklist can use the full width. Choose <strong>Show filters</strong> to open it. Choose <strong>Hide filters</strong> to close it while keeping your filters in place.</p>
+      <p>The grid shows the alert ID, alert time, session ID, message, source component and owner. Alert time shows when the alert was raised in server-local time, formatted as <code>DD/MM/YYYY HH:MM:SS</code>. Click the alert message to open its details, including the full text, production, session ID, raised time, next action, last action and escalation level. When a Session ID is available, click it in the grid or the details to open InterSystems Visual Trace in a new tab. A dash means the alert has no session ID.</p>
+      <p>If the alert text names a class after <code>error in Transform</code>, choose <strong>Open transform</strong> in the grid or alert details to open its DTL editor in a new tab. The editor uses your existing InterSystems Portal permissions.</p>
+    </section>
+    <section class="panel">
+      <h2>Close repeated alerts</h2>
+      <ol>
+        <li>Choose <strong>Show filters</strong>, then enter a message fragment such as <code>InactivityTimeoutAlert</code> in <strong>Alert message</strong>. Use <strong>Starts with</strong> for a message prefix. Use <strong>Contains</strong> for text anywhere in the message.</li>
+        <li>Choose <strong>Search</strong> and review the matching alerts.</li>
+        <li>Tick individual rows or choose <strong>Select all matches</strong>. The checkbox in the table heading selects or clears all filtered alerts in the loaded results, across pages. <strong>Select all matches</strong> also follows the table filters. If a table filter hides a selected alert, that alert is removed from the selection.</li>
+        <li>Choose <strong>Close selected</strong>. Review the count and alert IDs in the confirmation, enter a reason, then confirm. Closing every loaded open alert requires a second confirmation. If the selection changes, review the grid and confirm again. InterSystems records the reason in each alert’s action history.</li>
+      </ol>
+    </section>
+    <section class="panel">
+      <h2>Bulk close by criteria</h2>
+      <p>Use <strong>Bulk close by criteria</strong> to run the original Managed Alerts bulk-close command against the namespace. The command uses its own criteria and includes matching open alerts outside the loaded grid. Clear the grid search, column filters and selection to enable this command.</p>
+      <ol>
+        <li>Enter the exact source component name if you want to limit the close to one component, and choose the current owner. Users with alert administration permission can select any owner or a specific username.</li>
+        <li>Use <strong>Contains</strong> to match part of the alert text or <strong>Exact message</strong> for the full text. Leave the text empty with <strong>Contains</strong> to match any message.</li>
+        <li>Set <strong>Days to keep</strong> to <code>-1</code> to include any age, including alerts raised today. A non-negative value closes only alerts older than that many days, using InterSystems' bulk-close age rule.</li>
+        <li>Enter the reason, choose <strong>Close matching alerts</strong>, and confirm the criteria. The result shows the number closed and any errors reported by the command.</li>
+      </ol>
+    </section>
+    <section class="panel">
+      <h2>Assign alerts</h2>
+      <p>Open <strong>Show filters</strong>, set <strong>Owner</strong> to <strong>Unassigned</strong>, then choose <strong>Search</strong>. Tick the alerts and select <strong>Assign to me</strong>. The owner is set to your signed-in IRIS username. If your selection includes alerts owned by another user, the confirmation shows how many will be reassigned.</p>
+      <p>To hand alerts to someone else, tick the rows, choose <strong>Assign to…</strong>, and select a recipient. The dropdown uses the native Managed Alerts owner list for the current namespace. Where account status is readable, disabled accounts are excluded. You can assign alerts within your existing update scope.</p>
+      <p>After the action the list refreshes and reports how many alerts were updated, skipped or failed. An alert that changed after the list loaded is skipped so you can review its current state.</p>
+    </section>
+    <section class="panel">
+      <h2>Search and sort loaded alerts</h2>
+      <p>Use <strong>Search loaded alerts</strong> to search the rows returned by the last IRIS query. Use the header icons to sort, filter by session ID, alert message, source or owner. The grid starts sorted by <strong>Source A–Z</strong>, with the newest alerts first within each source. Grid filters and sort order carry over when the alerts refresh. The rows-per-page selector and pager are below the table. The table starts at 100 rows per page and can show up to 500.</p>
+      <p>To fetch a different set of alerts from IRIS, open <strong>Show filters</strong>, apply the sidebar filters and choose <strong>Search</strong>. <strong>Reset</strong> clears the filters, restores the default sort and reloads the worklist.</p>
+    </section>
+    <section class="panel">
+      <h2>Filter reference</h2>
+      <table>
+        <thead><tr><th scope="col">Filter</th><th scope="col">Behaviour</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Owner</th><td>Find alerts assigned to you, unassigned alerts, or both. Users with alert administration permission can search all owners or choose <strong>Specific owner</strong> and select an owner from open alerts in the namespace.</td></tr>
+          <tr><th scope="row">When</th><td><strong>Due today</strong> uses the next action time and excludes overdue alerts. <strong>Raised today</strong> uses the original alert time. Use <strong>Overdue</strong> for alerts whose next action time has already passed. Dates are based on the IRIS server’s local time.</td></tr>
+          <tr><th scope="row">Source component</th><td>Find alerts by the name or part of the name of the sending component.</td></tr>
+          <tr><th scope="row">Alert message and Message match</th><td>Find text anywhere in the alert or match only the start of the message.</td></tr>
+          <tr><th scope="row">Message type</th><td>Groups the current results by the leading word or error code in the message. Running a new search resets the type filter.</td></tr>
+        </tbody>
+      </table>
+      <p>The worklist shows the newest 1,000 matches. If the list reaches that limit and more matches exist, <strong>Select all matches</strong> is disabled. Narrow the query in the sidebar and choose <strong>Search</strong>. The header checkbox still applies to the filtered rows already loaded.</p>
+    </section>
+    <section class="panel">
+      <h2>Deployment and access</h2>
+      <ol>
+        <li>Compile <code>Sites.AlertManager.Worklist</code> and <code>Sites.AlertManager.Home</code> in an interoperability-enabled namespace.</li>
+        <li>Serve the contents of the release’s <code>web/</code> directory from the same origin. By default the page loads assets relative to its URL. Set <code>ASSETBASEURL</code> in <code>Sites.AlertManager.Home</code> if you use a different path.</li>
+        <li>Open <code>Sites.AlertManager.Home.cls</code> in your authenticated CSP web application. The Docker example serves it under <code>/csp/alert-worklist/</code>.</li>
+      </ol>
+      <table>
+        <thead><tr><th scope="col">Permission</th><th scope="col">Access</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>AlertManager_Access:U</code> and <code>%Ens_Alerts:READ</code></th><td>Open the page and see your own and unassigned alerts.</td></tr>
+          <tr><th scope="row"><code>%Ens_Alerts:WRITE</code></th><td>Assign and close alerts in your permitted scope.</td></tr>
+          <tr><th scope="row"><code>%Ens_AlertAdministration:USE</code></th><td>Also see alerts assigned to other users.</td></tr>
+        </tbody>
+      </table>
+      <p>Visual Trace uses the current namespace’s InterSystems Portal and its existing permissions. If your Portal uses another base path, set <code>TRACEPORTALROOT</code> in <code>Sites.AlertManager.Home</code>.</p>
+      <p>The web session needs namespace and database access for Managed Alerts and SELECT access to <code>Ens_Alerting.ManagedAlert</code>. Verify assignment and closure against a known test alert before granting access to the page.</p>
+    </section>
+    <section class="panel">
+      <h2>If the worklist session changes</h2>
+      <p>The session notice above the table shows the effective IRIS idle timeout for your current session. Alert Manager uses the application’s existing session settings.</p>
+      <p>Alert Manager tries to refresh the worklist session when a search is rejected. If IRIS asks you to sign in again, reload the page. If an update is interrupted by a session change, review the refreshed list and confirm the action again.</p>
+    </section>
+    <section class="panel">
+      <h2>If table controls are missing</h2>
+      <ul>
+        <li>If DataTables reports an incorrect column count, deploy the class and script from the same package, then reload with the browser cache disabled. The Session ID column needs matching markup and row rendering.</li>
+        <li>If the page is waiting for the Alert Manager script, check the request for <code>scripts/alertManager.js</code> on the asset host. Check that the response contains the current script from the package.</li>
+        <li>If the page shows a basic Previous/Next pager or reports missing column filters, check the DataTables or ColumnControl request in the browser’s Network panel. Check that both scripts in the bundled vendor folder are being served.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

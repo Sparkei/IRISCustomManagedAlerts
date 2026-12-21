@@ -1,0 +1,9 @@
+DataTables 3.1.5 (SpryMedia Ltd., MIT)
+https://cdn.datatables.net/3.1.5/
+
+ColumnControl 2.0.0 (SpryMedia Ltd., MIT)
+https://cdn.datatables.net/columncontrol/2.0.0/
+
+See DATATABLES-LICENSE.txt for the SpryMedia MIT licence. ColumnControl
+includes Lucide icons and retains the upstream notices in its JavaScript.
+See LUCIDE-LICENSE.txt for the ISC and Feather MIT notices and terms.

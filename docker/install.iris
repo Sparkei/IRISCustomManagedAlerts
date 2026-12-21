@@ -1,0 +1,6 @@
+Set sc = $SYSTEM.OBJ.Load("/opt/alert-worklist/docker/Install.cls","ck")
+If $SYSTEM.Status.IsError(sc) Do $SYSTEM.Status.DisplayError(sc) Halt
+Set sc = ##class(Sites.AlertManager.DockerInstall).Run()
+If $SYSTEM.Status.IsError(sc) Do $SYSTEM.Status.DisplayError(sc) Halt
+Write !,"ALERT_WORKLIST_INSTALL_OK",!
+Halt
