@@ -12,6 +12,9 @@ ClassMethod Run() As %Status
         Set $Namespace = "USER"
         $$$ThrowOnError($SYSTEM.OBJ.Load("/opt/alert-worklist/src/Sites.AlertManager.Worklist.cls", "ck"))
         $$$ThrowOnError($SYSTEM.OBJ.Load("/opt/alert-worklist/src/Sites.AlertManager.Home.cls", "ck"))
+        For fileName = "Scenario", "Operation", "Service", "Production" {
+            $$$ThrowOnError($SYSTEM.OBJ.Load("/opt/alert-worklist/examples/production/"_fileName_".cls", "ck"))
+        }
         $$$ThrowOnError($SYSTEM.OBJ.Load("/opt/alert-worklist/examples/Seed.cls", "ck"))
         $$$ThrowOnError(..ConfigureWeb())
         $$$ThrowOnError($ClassMethod("Sites.AlertManager.ExampleSeed", "Run"))
