@@ -3,6 +3,7 @@ FROM ${IRIS_IMAGE}
 
 COPY --chown=irisowner:irisowner src/ /opt/alert-worklist/src/
 COPY --chown=irisowner:irisowner web/ /opt/alert-worklist/web/
+COPY --chown=irisowner:irisowner examples/production/ /opt/alert-worklist/examples/production/
 COPY --chown=irisowner:irisowner examples/Seed.cls /opt/alert-worklist/examples/Seed.cls
 COPY --chown=irisowner:irisowner docker/ /opt/alert-worklist/docker/
 
